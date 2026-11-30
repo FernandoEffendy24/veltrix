@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELTRIX | Cyber Security Solutions</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Orbitron, Rajdhani & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Motion stack: GSAP, anime.js, Lenis, Motion, and Chart.js.
+       Note: shadcn/ui Charts are React components, so this plain HTML build uses
+       Chart.js with a shadcn-inspired visual treatment instead of importing React components. -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrambleTextPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif'],
+            tech: ['Rajdhani', 'sans-serif'],
+          },
+          colors: {
+            cyber: {
+              bg: '#030917',
+              card: '#06122B',
+              border: '#0E2E66',
+              cyan: '#00E5FF',
+              blue: '#0088FF',
+              royal: '#0055FF',
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'spin-slow': 'spin 20s linear infinite',
+            'spin-reverse': 'spin 26s linear infinite reverse',
+            'float': 'float 6s ease-in-out infinite',
+            'scanline': 'scanline 3.5s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            scanline: {
+              '0%': { transform: 'translateY(-100%)' },
+              '100%': { transform: 'translateY(350%)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #030917;
+      color: #E2E8F0;
+      background-image: 
+        radial-gradient(circle at 75% 25%, rgba(0, 136, 255, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 15% 75%, rgba(0, 229, 255, 0.10) 0%, transparent 45%),
+        linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      overflow-x: hidden;
+    }
+
+    /* Futuristic HUD Card & Hex Glow */
+    .hud-card {
+      background: linear-gradient(145deg, rgba(6, 18, 43, 0.88) 0%, rgba(3, 9, 23, 0.94) 100%);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      box-shadow: 0 0 25px rgba(0, 136, 255, 0.08), inset 0 0 20px rgba(0, 229, 255, 0.04);
+      backdrop-filter: blur(12px);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hud-card:hover {
+      border-color: rgba(0, 229, 255, 0.65);
+      box-shadow: 0 0 32px rgba(0, 229, 255, 0.2), inset 0 0 24px rgba(0, 229, 255, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .hud-card-active {
+      border-color: #00E5FF !important;
+      box-shadow: 0 0 36px rgba(0, 229, 255, 0.28), inset 0 0 25px rgba(0, 229, 255, 0.12) !important;
+    }
+
+    /* Hexagon Badge Styling inspired by Poster */
+    .hex-badge {
+      clip-path: polygon(25% 5%, 75% 5%, 98% 50%, 75% 95%, 25% 95%, 2% 50%);
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 85, 255, 0.35));
+    }
+
+    /* Glowing Button from Poster */
+    .btn-consult {
+      background: linear-gradient(90deg, #0055FF 0%, #0099FF 50%, #00E5FF 100%);
+      background-size: 200% auto;
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.45), inset 0 0 12px rgba(255, 255, 255, 0.35);
+      transition: all 0.35s ease;
+    }
+
+    .btn-consult:hover {
+      background-position: right center;
+      box-shadow: 0 0 35px rgba(0, 229, 255, 0.75), inset 0 0 16px rgba(255, 255, 255, 0.5);
+      transform: scale(1.02);
+    }
+
+    .neon-text-cyan {
+      text-shadow: 0 0 18px rgba(0, 229, 255, 0.55);
+    }
+
+    .neon-text-blue {
+      text-shadow: 0 0 22px rgba(0, 136, 255, 0.65);
+    }
+
+    /* Official VELTRIX Logo Glow & Seamless Blend */
+    .veltrix-logo-img {
+      filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.55));
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+    .group:hover .veltrix-logo-img {
+      filter: drop-shadow(0 0 16px rgba(0, 229, 255, 0.85));
+      transform: scale(1.06);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #030917;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0E2E66;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00E5FF;
+    }
+
+    /* VELTRIX visual system — Original Deep Navy / Neon Cyan / Electric Blue */
+    :root {
+      color-scheme: dark;
+      --vx-bg: #030917;
+      --vx-panel: #06122B;
+      --vx-powder: #00E5FF;
+      --vx-sunlight: #0088FF;
+      --vx-muted: #94A3B8;
+    }
+    html { scroll-padding-top: 6rem; }
+    body { background-color: var(--vx-bg); }
+    a, button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+    :focus-visible {
+      outline: 2px solid var(--vx-sunlight);
+      outline-offset: 3px;
+    }
+    .hud-card {
+      border-color: rgba(169, 217, 242, .20);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255,255,255,.025);
+    }
+    .hud-card:hover {
+      border-color: rgba(169, 217, 242, .58);
+      box-shadow: 0 16px 42px rgba(3, 12, 25, .34), 0 0 26px rgba(106,174,214,.10);
+    }
+    .btn-consult {
+      background: linear-gradient(105deg, #0055FF 0%, #0088FF 58%, #0088FF 130%);
+      box-shadow: 0 8px 24px rgba(106,174,214,.18), inset 0 1px 0 rgba(255,255,255,.24);
+    }
+    .btn-consult:hover {
+      box-shadow: 0 10px 32px rgba(106,174,214,.28), 0 0 18px rgba(255,209,102,.16);
+    }
+    .neon-text-cyan, .neon-text-blue { text-shadow: 0 0 18px rgba(169,217,242,.28); }
+    #threatActivityChart { max-width: 100%; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+
+
+    /* GSAP text effects: clipped character masks and a seamless marquee. */
+    #heroTitle .hero-char {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    .veltrix-marquee {
+      overflow: hidden;
+      width: 100%;
+      contain: layout paint;
+    }
+
+    .veltrix-marquee-track {
+      width: max-content;
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    .veltrix-marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(1rem, 3vw, 2.75rem);
+      padding-right: clamp(1.5rem, 4vw, 3.5rem);
+      color: rgba(226, 239, 250, 0.92);
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.35rem, 3.2vw, 2.65rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1.35;
+    }
+
+    .veltrix-marquee-item span {
+      color: #0088FF;
+      text-shadow: 0 0 16px rgba(255, 209, 102, 0.35);
+    }
+
+    @media (max-width: 640px) {
+      .veltrix-marquee-item {
+        font-size: clamp(1.05rem, 5vw, 1.45rem);
+        letter-spacing: 0.045em;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #heroTitle .hero-char,
+      .veltrix-marquee-track {
+        animation: none !important;
+        transform: none !important;
+        will-change: auto;
+      }
+    }
+
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-300 selection:text-slate-950">
+
+  <!-- ==================== TOP NAVIGATION & BRAND HEADER ==================== -->
+  <header class="sticky top-0 z-40 border-b border-cyan-400/20 bg-[#030917]/90 backdrop-blur-xl">
+    <!-- Top Micro HUD Bar -->
+    <div class="border-b border-cyan-400/10 bg-[#040D21] px-4 py-1.5 text-[11px] tracking-widest text-cyan-200/90">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 font-tech font-semibold uppercase">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-300 opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-cyan-300"></span>
+          </span>
+          <span>SECURITY CONCEPT DEMO • DEFENSE-INSPIRED INTERFACE</span>
+        </div>
+        <div class="hidden sm:flex items-center gap-4 font-tech font-semibold uppercase text-slate-300">
+          <span class="border-l-2 border-cyan-300 pl-2 text-cyan-200">BUILD A SAFER DIGITAL TOMORROW</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <!-- Exact VELTRIX Logo from Uploaded File -->
+      <a href="#overview" class="group flex items-center gap-3 focus:outline-none">
+        <img
+          src="Protect Your Data. Secure Your Future..png"
+          alt="VELTRIX Official Logo"
+          data-veltrix-logo="true"
+          class="veltrix-logo-img h-9 w-auto sm:h-11 object-contain select-none"
+        />
+
+        <div class="flex flex-col">
+          <span class="font-display text-xl sm:text-2xl font-extrabold tracking-[0.16em] text-white">VELTRIX</span>
+          <span class="font-tech text-[10px] sm:text-[11px] font-semibold tracking-[0.28em] text-cyan-300 uppercase -mt-1">Cyber Security Solutions</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Tabs -->
+      <nav class="hidden md:flex items-center gap-1.5 rounded-xl border border-cyan-400/20 bg-[#06122B]/80 p-1">
+        <a href="#overview" class="rounded-lg px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-slate-200 transition hover:bg-cyan-400/15 hover:text-cyan-200">
+          Overview
+        </a>
+        <a href="#command-center" class="rounded-lg px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-slate-200 transition hover:bg-cyan-400/15 hover:text-cyan-200">
+          Security Suite
+        </a>
+        <a href="#solutions-tier" class="rounded-lg px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-slate-200 transition hover:bg-cyan-400/15 hover:text-cyan-200">
+          Business & Individuals
+        </a>
+        <a href="#contact-footer" class="rounded-lg px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-slate-200 transition hover:bg-cyan-400/15 hover:text-cyan-200">
+          Contact
+        </a>
+      </nav>
+
+      <!-- Header Action Button -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="openConsultModal('General Security Audit')" class="btn-consult rounded-xl px-4 py-2.5 font-display text-xs font-bold tracking-wider text-white uppercase flex items-center gap-1.5 cursor-pointer">
+          <span>Consult Now</span>
+          <i data-lucide="chevrons-right" class="h-4 w-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO & KEY METRICS BANNER ==================== -->
+  <section id="overview" class="relative overflow-hidden pt-10 pb-14 sm:pt-14 sm:pb-20">
+    <!-- Decorative Circuit Lines -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute -top-24 right-1/4 h-96 w-96 rounded-full bg-cyan-400/10 blur-[110px]"></div>
+      <div class="absolute top-1/3 -left-24 h-80 w-80 rounded-full bg-blue-600/15 blur-[100px]"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        
+        <!-- Left Hero Copy (7 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 rounded-full border border-cyan-300/35 bg-blue-950/40 px-4 py-1.5 text-xs font-tech font-bold tracking-[0.22em] text-cyan-200 uppercase">
+            <i data-lucide="shield-check" class="h-4 w-4 text-cyan-300"></i>
+            <span>CYBER SECURITY SOLUTIONS</span>
+          </div>
+
+          <div class="space-y-3">
+            <h1 id="heroTitle" class="font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-wider text-white leading-tight">
+              VELTRIX
+              <span class="block mt-2 bg-gradient-to-r from-white via-cyan-100 to-cyan-300 bg-clip-text text-transparent text-2xl sm:text-3xl lg:text-4xl font-bold tracking-normal font-sans">
+                Protect Your Data. Secure Your Future.
+              </span>
+            </h1>
+            <p class="max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
+              Solusi pertahanan siber generasi terbaru untuk perlindungan infrastruktur digital menyeluruh. Deteksi ancaman secara real-time, enkripsi berlapis, dan pemantauan keamanan aktif 24/7.
+            </p>
+          </div>
+
+          <!-- Poster Sub-headline -->
+          <div class="border-l-4 border-cyan-300 bg-blue-950/25 px-4 py-2.5 rounded-r-xl">
+            <p class="font-tech text-base sm:text-lg font-bold tracking-wider uppercase text-white">
+              DIGITAL SECURITY SOLUTIONS FOR <span class="text-cyan-300 neon-text-cyan">BUSINESS & INDIVIDUALS</span>
+            </p>
+          </div>
+
+          <!-- 3 Key Metrics from Poster -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+            <div class="hud-card rounded-2xl p-4 flex items-center gap-3.5">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-400/15 border border-cyan-300/30 text-cyan-300">
+                <i data-lucide="gauge" class="h-6 w-6"></i>
+              </div>
+              <div>
+                <div class="font-display text-xl font-extrabold text-white">99.9%</div>
+                <div class="text-xs font-medium text-cyan-200/90">Security Level</div>
+              </div>
+            </div>
+
+            <div class="hud-card rounded-2xl p-4 flex items-center gap-3.5">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-400/15 border border-cyan-300/30 text-cyan-300">
+                <i data-lucide="headset" class="h-6 w-6"></i>
+              </div>
+              <div>
+                <div class="font-display text-xl font-extrabold text-white">24/7</div>
+                <div class="text-xs font-medium text-cyan-200/90">Monitoring & Support</div>
+              </div>
+            </div>
+
+            <div class="hud-card rounded-2xl p-4 flex items-center gap-3.5">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-400/15 border border-cyan-300/30 text-cyan-300">
+                <i data-lucide="handshake" class="h-6 w-6"></i>
+              </div>
+              <div>
+                <div class="font-display text-xl font-extrabold text-white">100%</div>
+                <div class="text-xs font-medium text-cyan-200/90">Security Commitment</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary CTA & Quick Jump -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <button onclick="openConsultModal('Enterprise & Individual Protection')" class="btn-consult rounded-2xl px-7 py-4 font-display text-sm sm:text-base font-extrabold tracking-widest text-white uppercase flex items-center gap-2.5 cursor-pointer">
+              <span>CONSULT NOW</span>
+              <i data-lucide="chevrons-right" class="h-5 w-5"></i>
+            </button>
+            <a href="#command-center" class="rounded-2xl border border-cyan-300/40 bg-[#06122B]/90 px-6 py-4 font-tech text-sm sm:text-base font-bold tracking-wider text-cyan-200 uppercase transition hover:border-cyan-200 hover:bg-cyan-400/15 flex items-center gap-2">
+              <i data-lucide="terminal" class="h-5 w-5"></i>
+              <span>Launch Security Console</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Holographic Cyber Shield Graphic (5 cols) -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative flex h-80 w-80 sm:h-96 sm:w-96 items-center justify-center">
+            <!-- Outer Rotating Cyber Rings -->
+            <div class="absolute inset-0 rounded-full border border-dashed border-cyan-300/35 animate-spin-slow"></div>
+            <div class="absolute inset-4 rounded-full border-2 border-cyan-400/20 border-t-cyan-300 border-b-blue-500 animate-spin-reverse"></div>
+            <div class="absolute inset-9 rounded-full bg-gradient-to-b from-cyan-400/15 via-blue-600/15 to-transparent blur-md"></div>
+
+            <!-- Holographic Shield & Padlock SVG (Inspired by Poster Centerpiece) -->
+            <div class="relative z-10 flex flex-col items-center animate-float">
+              <svg viewBox="0 0 220 240" class="h-60 w-60 sm:h-72 sm:w-72 drop-shadow-[0_0_28px_rgba(0,229,255,0.6)]">
+                <defs>
+                  <linearGradient id="shieldBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#C5E9F8" />
+                    <stop offset="50%" stop-color="#0088FF" />
+                    <stop offset="100%" stop-color="#00E5FF" />
+                  </linearGradient>
+                  <linearGradient id="shieldFill" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stop-color="#0088FF" stop-opacity="0.32" />
+                    <stop offset="100%" stop-color="#030917" stop-opacity="0.85" />
+                  </linearGradient>
+                  <linearGradient id="lockBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#D5F1FC" />
+                    <stop offset="50%" stop-color="#0099FF" />
+                    <stop offset="100%" stop-color="#234B78" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Outer Shield Frame -->
+                <path d="M110 16 L190 48 L190 112 C190 164 155 204 110 222 C65 204 30 164 30 112 L30 48 Z"
+                      fill="url(#shieldFill)" stroke="url(#shieldBorder)" stroke-width="4" />
+                <!-- Inner Shield Frame -->
+                <path d="M110 28 L178 56 L178 111 C178 156 148 191 110 208 C72 191 42 156 42 111 L42 56 Z"
+                      fill="none" stroke="#00E5FF" stroke-opacity="0.5" stroke-width="1.5" />
+
+                <!-- Padlock Shackle -->
+                <path d="M86 102 L86 82 C86 68 96 58 110 58 C124 58 134 68 134 82 L134 102"
+                      fill="none" stroke="url(#lockBody)" stroke-width="11" stroke-linecap="round" />
+
+                <!-- Padlock Body -->
+                <rect x="74" y="98" width="72" height="58" rx="12" fill="url(#lockBody)" stroke="#A5F8FF" stroke-width="1.5" />
+
+                <!-- Keyhole -->
+                <circle cx="110" cy="121" r="6.5" fill="#030917" />
+                <path d="M106.5 125 L113.5 125 L115 140 L105 140 Z" fill="#030917" />
+
+                <!-- Holographic Pedestal Rings -->
+                <ellipse cx="110" cy="226" rx="68" ry="9" fill="none" stroke="#00E5FF" stroke-width="2" opacity="0.8" />
+                <ellipse cx="110" cy="233" rx="86" ry="11" fill="none" stroke="#0088FF" stroke-width="1.5" opacity="0.5" />
+              </svg>
+
+              <!-- Shield Status Indicator -->
+              <div id="heroShieldStatus" class="mt-1 rounded-full border border-cyan-300/50 bg-[#06122B]/90 px-4 py-1 font-tech text-xs font-bold tracking-widest text-cyan-200 uppercase shadow-[0_0_15px_rgba(0,229,255,0.3)]">
+                SHIELD INTEGRITY: 99.9% OPTIMAL
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VELTRIX SECURITY MARQUEE ==================== -->
+  <div class="veltrix-marquee border-y border-cyan-300/15 bg-[#06122B]/80 py-4 sm:py-5" aria-label="VELTRIX — SECURE THE DIGITAL FRONTIER — ALWAYS ON DEFENSE">
+    <div class="veltrix-marquee-track flex w-max items-center" aria-hidden="true">
+      <span class="veltrix-marquee-item">SECURE THE DIGITAL FRONTIER <span>✦</span> ALWAYS-ON DEFENSE <span>✦</span> TRUSTED DIGITAL SECURITY <span>✦</span>&nbsp;</span>
+      <span class="veltrix-marquee-item" aria-hidden="true">SECURE THE DIGITAL FRONTIER <span>✦</span> ALWAYS-ON DEFENSE <span>✦</span> TRUSTED DIGITAL SECURITY <span>✦</span>&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ==================== 4 CORE SECURITY MODULES & INTERACTIVE CONSOLE ==================== -->
+  <section id="command-center" class="relative py-12 sm:py-16 border-t border-cyan-400/15 bg-[#030917]/70">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      
+      <!-- Section Header -->
+      <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="font-tech text-xs font-bold tracking-[0.25em] text-cyan-300 uppercase">INTERACTIVE DEFENSE SUITE</span>
+          <h2 class="scramble-reveal font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">
+            CORE SECURITY MODULES
+          </h2>
+          <p class="text-sm text-slate-400 mt-1 max-w-2xl">
+            Pilih modul pertahanan di bawah ini untuk menjalankan simulasi pemindaian ancaman, enkripsi AES-256, kontrol node cloud, dan proteksi jaringan secara interaktif.
+          </p>
+        </div>
+
+        <!-- Quick Status Summary -->
+        <div class="flex items-center gap-3 rounded-xl border border-cyan-400/25 bg-[#06122B] px-4 py-2.5 text-xs">
+          <i data-lucide="activity" class="h-4 w-4 text-cyan-300"></i>
+          <span class="text-slate-300">Active Nodes: <strong class="text-white" id="activeNodeCount">4/4 Protected</strong></span>
+        </div>
+      </div>
+
+      <!-- 4 Module Cards (Matching Poster's 4 Left Hexagonal Pillars) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        
+        <!-- Module 1: Threat Detection -->
+        <button onclick="selectModule('threat')" id="tab-threat" class="hud-card hud-card-active text-left rounded-2xl p-5 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="hex-badge flex h-14 w-14 items-center justify-center text-cyan-200 group-hover:text-white transition">
+                <i data-lucide="shield-alert" class="h-7 w-7"></i>
+              </div>
+              <span class="rounded-full bg-cyan-400/15 border border-cyan-300/30 px-2.5 py-0.5 font-tech text-[11px] font-bold text-cyan-200 uppercase">ACTIVE</span>
+            </div>
+            <h3 class="font-display text-base font-bold tracking-wide text-white uppercase">THREAT DETECTION</h3>
+            <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">
+              Interactive threat-detection workflow demo.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-cyan-400/15 flex items-center justify-between text-[11px] font-tech font-bold text-cyan-300 uppercase">
+            <span>Open Scanner</span>
+            <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+          </div>
+        </button>
+
+        <!-- Module 2: Data Protection -->
+        <button onclick="selectModule('data')" id="tab-data" class="hud-card text-left rounded-2xl p-5 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="hex-badge flex h-14 w-14 items-center justify-center text-cyan-200 group-hover:text-white transition">
+                <i data-lucide="lock" class="h-7 w-7"></i>
+              </div>
+              <span class="rounded-full bg-cyan-400/15 border border-cyan-300/30 px-2.5 py-0.5 font-tech text-[11px] font-bold text-cyan-200 uppercase">AES-256</span>
+            </div>
+            <h3 class="font-display text-base font-bold tracking-wide text-white uppercase">DATA PROTECTION</h3>
+            <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">
+              Protect important data from any threat.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-cyan-400/15 flex items-center justify-between text-[11px] font-tech font-bold text-cyan-300 uppercase">
+            <span>Open Crypto Vault</span>
+            <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+          </div>
+        </button>
+
+        <!-- Module 3: Cloud Security -->
+        <button onclick="selectModule('cloud')" id="tab-cloud" class="hud-card text-left rounded-2xl p-5 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="hex-badge flex h-14 w-14 items-center justify-center text-cyan-200 group-hover:text-white transition">
+                <i data-lucide="cloud-cog" class="h-7 w-7"></i>
+              </div>
+              <span class="rounded-full bg-cyan-400/15 border border-cyan-300/30 px-2.5 py-0.5 font-tech text-[11px] font-bold text-cyan-200 uppercase">ZERO-TRUST</span>
+            </div>
+            <h3 class="font-display text-base font-bold tracking-wide text-white uppercase">CLOUD SECURITY</h3>
+            <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">
+              Secure data in the cloud with the latest technology.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-cyan-400/15 flex items-center justify-between text-[11px] font-tech font-bold text-cyan-300 uppercase">
+            <span>Manage Cloud Nodes</span>
+            <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+          </div>
+        </button>
+
+        <!-- Module 4: Network Security -->
+        <button onclick="selectModule('network')" id="tab-network" class="hud-card text-left rounded-2xl p-5 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="hex-badge flex h-14 w-14 items-center justify-center text-cyan-200 group-hover:text-white transition">
+                <i data-lucide="network" class="h-7 w-7"></i>
+              </div>
+              <span class="rounded-full bg-cyan-400/15 border border-cyan-300/30 px-2.5 py-0.5 font-tech text-[11px] font-bold text-cyan-200 uppercase">DDOS GUARD</span>
+            </div>
+            <h3 class="font-display text-base font-bold tracking-wide text-white uppercase">NETWORK SECURITY</h3>
+            <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">
+              Protect your network from cyberattacks.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-cyan-400/15 flex items-center justify-between text-[11px] font-tech font-bold text-cyan-300 uppercase">
+            <span>Inspect Traffic Shield</span>
+            <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+          </div>
+        </button>
+
+      </div>
+
+      <!-- ==================== INTERACTIVE MODULE WORKSPACE ==================== -->
+      <div class="hud-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        
+        <!-- PANEL 1: THREAT DETECTION -->
+        <div id="panel-threat" class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-cyan-400/20 pb-5">
+            <div>
+              <div class="flex items-center gap-2 text-cyan-300 font-tech text-xs font-bold tracking-widest uppercase">
+                <i data-lucide="radar" class="h-4 w-4"></i>
+                <span>MODULE 01 // AI-POWERED THREAT INTELLIGENCE</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-1">Threat Detection Console</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <button id="btnRunScan" onclick="runThreatScan()" class="btn-consult rounded-xl px-5 py-2.5 font-display text-xs font-bold tracking-wider text-white uppercase flex items-center gap-2 cursor-pointer">
+                <i data-lucide="scan-line" class="h-4 w-4"></i>
+                <span id="scanBtnText">Run Deep System Scan</span>
+              </button>
+              <button onclick="openConsultModal('Threat Detection & Incident Response')" class="rounded-xl border border-cyan-300/40 bg-blue-950/40 px-4 py-2.5 font-tech text-xs font-bold tracking-wider text-cyan-200 uppercase hover:bg-cyan-400/20 cursor-pointer">
+                Request Audit
+              </button>
+            </div>
+          </div>
+
+          <!-- Scan Progress Bar -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-tech font-semibold uppercase">
+              <span id="scanStatusLabel" class="text-cyan-200">Demo idle — ready to run the interface simulation</span>
+              <span id="scanPercentLabel" class="text-white">0%</span>
+            </div>
+            <div class="h-3 w-full overflow-hidden rounded-full bg-[#030917] border border-cyan-400/30 p-0.5">
+              <div id="scanProgressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-blue-600 via-cyan-300 to-teal-300 transition-all duration-300"></div>
+            </div>
+          </div>
+
+          <!-- Telemetry Grid & Live Event Log -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+              <div class="rounded-2xl border border-cyan-400/20 bg-[#030917]/80 p-4">
+                <div class="text-xs text-slate-400">Threats Neutralized</div>
+                <div id="statBlocked" class="font-display text-2xl font-extrabold text-cyan-300 mt-1">1,428</div>
+                <div class="text-[11px] text-emerald-400 mt-1 flex items-center gap-1">
+                  <i data-lucide="check-circle-2" class="h-3.5 w-3.5"></i> 100% Mitigated
+                </div>
+              </div>
+              <div class="rounded-2xl border border-cyan-400/20 bg-[#030917]/80 p-4">
+                <div class="text-xs text-slate-400">Detection Latency</div>
+                <div class="font-display text-2xl font-extrabold text-white mt-1">0.4<span class="text-sm text-cyan-300">ms</span></div>
+                <div class="text-[11px] text-cyan-200 mt-1">Zero-Day Neural Engine</div>
+              </div>
+              <div class="rounded-2xl border border-cyan-400/20 bg-[#030917]/80 p-4">
+                <div class="text-xs text-slate-400">Endpoints Guarded</div>
+                <div class="font-display text-2xl font-extrabold text-white mt-1">64</div>
+                <div class="text-[11px] text-slate-400 mt-1">Workstations & Servers</div>
+              </div>
+              <div class="rounded-2xl border border-cyan-400/20 bg-[#030917]/80 p-4">
+                <div class="text-xs text-slate-400">Threat Level</div>
+                <div id="statThreatLevel" class="font-display text-xl font-extrabold text-emerald-400 mt-1">LOW / SAFE</div>
+                <div class="text-[11px] text-slate-400 mt-1">Heuristic Shield On</div>
+              </div>
+            </div>
+
+            <!-- Live Terminal Feed -->
+            <div class="lg:col-span-7 rounded-2xl border border-cyan-400/25 bg-[#030917] p-4 font-mono text-xs">
+              <div class="flex items-center justify-between border-b border-cyan-400/15 pb-2 mb-3">
+                <span class="text-cyan-300 font-semibold flex items-center gap-2">
+                  <span class="h-2 w-2 rounded-full bg-cyan-300 animate-pulse"></span>
+                  VELTRIX DEMO EVENT STREAM
+                </span>
+                <span class="text-slate-500">SOC-BATAM-NODE-01</span>
+              </div>
+              <div id="threatLogConsole" class="space-y-2 max-h-48 overflow-y-auto pr-1 text-slate-300">
+                <div class="flex items-start gap-2">
+                  <span class="text-cyan-400">[21:00:01]</span>
+                  <span class="text-emerald-400">[BLOCKED]</span>
+                  <span>SQL Injection attempt from 185.220.101.44 intercepted at perimeter firewall.</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="text-cyan-400">[21:00:14]</span>
+                  <span class="text-cyan-300">[VERIFIED]</span>
+                  <span>SSL/TLS 1.3 handshake integrity confirmed across all client API gateways.</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="text-cyan-400">[21:00:29]</span>
+                  <span class="text-emerald-400">[QUARANTINED]</span>
+                  <span>Suspicious payload signature (Trojan.Agent.VX) isolated before execution.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ANALYTICS CHART — shadcn-inspired visual, rendered with Chart.js in this standalone HTML build -->
+          <div class="rounded-2xl border border-cyan-400/20 bg-[#040D21]/75 p-4 sm:p-5">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-tech text-xs font-bold tracking-[0.18em] text-cyan-200 uppercase">Security Analytics</p>
+                <h4 class="mt-1 text-sm font-semibold text-white">Threat activity overview</h4>
+              </div>
+              <span class="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1 text-[10px] font-semibold tracking-wider text-cyan-100">DEMO DATA</span>
+            </div>
+            <div class="h-56 w-full">
+              <canvas id="threatActivityChart" role="img" aria-label="Demo chart showing detected and mitigated threat activity"></canvas>
+            </div>
+            <p class="mt-2 text-[10px] text-slate-500">Illustrative interface data only; not connected to a live security monitoring service.</p>
+          </div>
+        </div>
+
+        <!-- PANEL 2: DATA PROTECTION -->
+        <div id="panel-data" class="hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-cyan-400/20 pb-5">
+            <div>
+              <div class="flex items-center gap-2 text-cyan-300 font-tech text-xs font-bold tracking-widest uppercase">
+                <i data-lucide="key-round" class="h-4 w-4"></i>
+                <span>MODULE 02 // QUANTUM-RESISTANT ENCRYPTION VAULT</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-1">AES-256 Data Encryption Simulator</h3>
+            </div>
+            <button onclick="openConsultModal('Data Protection & Compliance Vault')" class="rounded-xl border border-cyan-300/40 bg-blue-950/40 px-4 py-2.5 font-tech text-xs font-bold tracking-wider text-cyan-200 uppercase hover:bg-cyan-400/20 cursor-pointer">
+              Deploy Enterprise Vault
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Input Plaintext -->
+            <div class="space-y-3">
+              <label class="block font-tech text-xs font-bold tracking-wider text-cyan-200 uppercase">
+                Sensitive Data Payload (Plaintext)
+              </label>
+              <textarea id="vaultInput" rows="4" class="w-full rounded-2xl border border-cyan-400/30 bg-[#030917] p-4 text-sm text-white placeholder-slate-500 focus:border-cyan-300 focus:outline-none" placeholder="Masukkan pesan rahasia, kredensial API, atau data perusahaan...">CONFIDENTIAL: VELTRIX Enterprise Financial Record #VX-2026-BTM</textarea>
+              <div class="flex flex-wrap gap-3">
+                <button onclick="encryptVaultData()" class="btn-consult rounded-xl px-5 py-2.5 font-display text-xs font-bold tracking-wider text-white uppercase flex items-center gap-2 cursor-pointer">
+                  <i data-lucide="lock" class="h-4 w-4"></i>
+                  <span>Encrypt Payload</span>
+                </button>
+                <button onclick="decryptVaultData()" class="rounded-xl border border-cyan-300/40 bg-[#030917] px-5 py-2.5 font-display text-xs font-bold tracking-wider text-cyan-200 uppercase hover:bg-cyan-400/15 flex items-center gap-2 cursor-pointer">
+                  <i data-lucide="unlock" class="h-4 w-4"></i>
+                  <span>Decrypt Back</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Output Ciphertext -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="font-tech text-xs font-bold tracking-wider text-cyan-200 uppercase">
+                  Encrypted Ciphertext Output (SHA-512 / AES-GCM)
+                </label>
+                <button onclick="copyCiphertext()" class="text-xs font-tech font-bold text-cyan-300 hover:text-white flex items-center gap-1 cursor-pointer">
+                  <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+                  <span id="copyStatusText">Copy Cipher</span>
+                </button>
+              </div>
+              <div id="vaultOutput" class="h-[114px] overflow-y-auto rounded-2xl border border-cyan-400/30 bg-[#030917] p-4 font-mono text-xs text-cyan-200 break-all">
+                VX256::9f84c2a1e7b09d44f12c8a77e3b1094c8f22d1a07e6b5c4d3a2f1e0d9c8b7a6f==
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-emerald-500/25 bg-emerald-950/20 px-4 py-2 text-xs text-emerald-300">
+                <span class="flex items-center gap-2"><i data-lucide="shield-check" class="h-4 w-4"></i> Browser-session encryption demo</span>
+                <span class="font-mono font-bold">256-BIT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 3: CLOUD SECURITY -->
+        <div id="panel-cloud" class="hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-cyan-400/20 pb-5">
+            <div>
+              <div class="flex items-center gap-2 text-cyan-300 font-tech text-xs font-bold tracking-widest uppercase">
+                <i data-lucide="cloud" class="h-4 w-4"></i>
+                <span>MODULE 03 // MULTI-CLOUD ZERO-TRUST ARCHITECTURE</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-1">Cloud Infrastructure & Policy Control</h3>
+            </div>
+            <button onclick="openConsultModal('Cloud Security & Zero-Trust Setup')" class="rounded-xl border border-cyan-300/40 bg-blue-950/40 px-4 py-2.5 font-tech text-xs font-bold tracking-wider text-cyan-200 uppercase hover:bg-cyan-400/20 cursor-pointer">
+              Secure My Cloud
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="cloudNodesContainer">
+            <!-- Cloud Node 1 -->
+            <div class="rounded-2xl border border-cyan-400/30 bg-[#030917]/90 p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-sm font-bold text-white">AP-SOUTHEAST-1</span>
+                <span class="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-400">ENCRYPTED</span>
+              </div>
+              <p class="text-xs text-slate-400">Primary Production Cluster • Real-time IAM & Container Isolation</p>
+              <div class="flex items-center justify-between pt-2 border-t border-cyan-400/15">
+                <span class="text-xs font-medium text-cyan-200">Zero-Trust Strict Mode</span>
+                <button onclick="toggleCloudPolicy(this)" class="h-6 w-11 rounded-full bg-cyan-400 p-0.5 transition cursor-pointer" aria-pressed="true">
+                  <div class="h-5 w-5 translate-x-5 rounded-full bg-slate-950 transition"></div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Cloud Node 2 -->
+            <div class="rounded-2xl border border-cyan-400/30 bg-[#030917]/90 p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-sm font-bold text-white">PRIVATE VAULT BTM</span>
+                <span class="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-400">ENCRYPTED</span>
+              </div>
+              <p class="text-xs text-slate-400">Dedicated Hybrid Backup Node • Automated Ransomware Snapshot</p>
+              <div class="flex items-center justify-between pt-2 border-t border-cyan-400/15">
+                <span class="text-xs font-medium text-cyan-200">Immutable Backup Lock</span>
+                <button onclick="toggleCloudPolicy(this)" class="h-6 w-11 rounded-full bg-cyan-400 p-0.5 transition cursor-pointer" aria-pressed="true">
+                  <div class="h-5 w-5 translate-x-5 rounded-full bg-slate-950 transition"></div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Cloud Node 3 -->
+            <div class="rounded-2xl border border-cyan-400/30 bg-[#030917]/90 p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-sm font-bold text-white">EDGE API GATEWAY</span>
+                <span class="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-400">ENCRYPTED</span>
+              </div>
+              <p class="text-xs text-slate-400">Global CDN & WAF Shield • Bot Mitigation & Token Validation</p>
+              <div class="flex items-center justify-between pt-2 border-t border-cyan-400/15">
+                <span class="text-xs font-medium text-cyan-200">WAF Deep Inspection</span>
+                <button onclick="toggleCloudPolicy(this)" class="h-6 w-11 rounded-full bg-cyan-400 p-0.5 transition cursor-pointer" aria-pressed="true">
+                  <div class="h-5 w-5 translate-x-5 rounded-full bg-slate-950 transition"></div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 4: NETWORK SECURITY -->
+        <div id="panel-network" class="hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-cyan-400/20 pb-5">
+            <div>
+              <div class="flex items-center gap-2 text-cyan-300 font-tech text-xs font-bold tracking-widest uppercase">
+                <i data-lucide="shield" class="h-4 w-4"></i>
+                <span>MODULE 04 // PERIMETER FIREWALL & DDOS MITIGATION</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-1">Network Packet Filter & Port Shield</h3>
+            </div>
+            <div class="flex items-center gap-3">
+              <button id="ddosToggleBtn" onclick="toggleDdosShield()" class="btn-consult rounded-xl px-5 py-2.5 font-display text-xs font-bold tracking-wider text-white uppercase flex items-center gap-2 cursor-pointer">
+                <i data-lucide="zap" class="h-4 w-4"></i>
+                <span id="ddosBtnLabel">DDoS Shield: MAX DEFENSE</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="rounded-2xl border border-cyan-400/25 bg-[#030917] p-4">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>PORT 443 (HTTPS)</span>
+                <span class="text-emerald-400 font-bold">OPEN • TLS 1.3</span>
+              </div>
+              <div class="mt-2 font-display text-lg font-bold text-white">Encrypted Web</div>
+              <p class="mt-1 text-[11px] text-slate-400">HSTS & Certificate Pinning Enforced</p>
+            </div>
+
+            <div class="rounded-2xl border border-cyan-400/25 bg-[#030917] p-4">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>PORT 22 (SSH)</span>
+                <span class="text-cyan-300 font-bold">VPN ONLY</span>
+              </div>
+              <div class="mt-2 font-display text-lg font-bold text-white">Stealth Cloaked</div>
+              <p class="mt-1 text-[11px] text-slate-400">Hardware MFA Key Required</p>
+            </div>
+
+            <div class="rounded-2xl border border-cyan-400/25 bg-[#030917] p-4">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>PORT 3389 (RDP)</span>
+                <span class="text-rose-400 font-bold">BLOCKED</span>
+              </div>
+              <div class="mt-2 font-display text-lg font-bold text-white">Zero Exposure</div>
+              <p class="mt-1 text-[11px] text-slate-400">External Brute-Force Mitigated</p>
+            </div>
+
+            <div class="rounded-2xl border border-cyan-400/25 bg-[#030917] p-4">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>MITIGATION CAPACITY</span>
+                <span class="text-cyan-300 font-bold">ACTIVE</span>
+              </div>
+              <div class="mt-2 font-display text-lg font-bold text-white">4.8 Tbps</div>
+              <p class="mt-1 text-[11px] text-slate-400">Automated Layer 3/4/7 Scrubbing</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DIGITAL SECURITY SOLUTIONS FOR BUSINESS & INDIVIDUALS ==================== -->
+  <section id="solutions-tier" class="relative py-12 sm:py-16 border-t border-cyan-400/15">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="font-tech text-xs font-bold tracking-[0.25em] text-cyan-300 uppercase">TAILORED PROTECTION PLANS</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1 uppercase">
+          DIGITAL SECURITY SOLUTIONS FOR <span class="scramble-reveal text-cyan-300">BUSINESS & INDIVIDUALS</span>
+        </h2>
+        <p class="text-sm text-slate-400 mt-2">
+          Pilih arsitektur keamanan yang dirancang khusus sesuai skala kebutuhan korporasi maupun perlindungan privasi pribadi Anda.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Business / Enterprise Card -->
+        <div class="hud-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-2 rounded-full border border-cyan-300/40 bg-cyan-400/15 px-3.5 py-1 font-tech text-xs font-bold tracking-wider text-cyan-200 uppercase">
+                <i data-lucide="building-2" class="h-4 w-4"></i> FOR BUSINESS & ENTERPRISE
+              </span>
+              <span class="font-display text-xs font-bold text-cyan-300">SLA 99.9%</span>
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Enterprise Cyber Defense</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Perlindungan menyeluruh untuk infrastruktur perusahaan, server cloud, jaringan kantor, dan database pelanggan dari serangan siber terorganisir.
+            </p>
+            <ul class="space-y-2.5 pt-2 text-xs sm:text-sm text-slate-200">
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="h-4 w-4 text-cyan-300 shrink-0"></i>
+                <span>24/7 Dedicated SOC Monitoring & Rapid Incident Response</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="h-4 w-4 text-cyan-300 shrink-0"></i>
+                <span>Enterprise DDoS Mitigation & Multi-Cloud Zero-Trust Firewall</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="h-4 w-4 text-cyan-300 shrink-0"></i>
+                <span>Penetration Testing, Vulnerability Audit & Compliance ISO 27001</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-7 pt-5 border-t border-cyan-400/20 flex items-center justify-between gap-4">
+            <div>
+              <div class="text-[11px] font-tech uppercase text-slate-400">Deployment</div>
+              <div class="font-display text-sm font-bold text-white">Custom Infrastructure</div>
+            </div>
+            <button onclick="openConsultModal('Full Cyber Audit')" class="btn-consult rounded-xl px-5 py-3 font-display text-xs font-bold tracking-wider text-white uppercase flex items-center gap-2 cursor-pointer">
+              <span>Consult Business</span>
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Individuals / Personal Card -->
+        <div class="hud-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-2 rounded-full border border-blue-400/40 bg-blue-500/15 px-3.5 py-1 font-tech text-xs font-bold tracking-wider text-cyan-200 uppercase">
+                <i data-lucide="user-shield" class="h-4 w-4"></i> FOR INDIVIDUALS & EXECUTIVES
+              </span>
+              <span class="font-display text-xs font-bold text-cyan-300">ZERO-KNOWLEDGE</span>
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Personal Digital Vault & Privacy</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Amankan identitas digital, aset finansial, perangkat pribadi, dan komunikasi sensitif dari phishing, spyware, maupun pencurian data.
+            </p>
+            <ul class="space-y-2.5 pt-2 text-xs sm:text-sm text-slate-200">
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="h-4 w-4 text-cyan-300 shrink-0"></i>
+                <span>AES-256 Encrypted Personal Cloud & Document Safe</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="h-4 w-4 text-cyan-300 shrink-0"></i>
+                <span>Real-Time Anti-Phishing, Malware & Ransomware Shield</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="h-4 w-4 text-cyan-300 shrink-0"></i>
+                <span>Dark Web Identity Monitoring & Private Encrypted Tunnel</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-7 pt-5 border-t border-cyan-400/20 flex items-center justify-between gap-4">
+            <div>
+              <div class="text-[11px] font-tech uppercase text-slate-400">Protection</div>
+              <div class="font-display text-sm font-bold text-white">Multi-Device Shield</div>
+            </div>
+            <button onclick="openConsultModal('Data Protection')" class="rounded-xl border border-cyan-300/50 bg-cyan-400/15 px-5 py-3 font-display text-xs font-bold tracking-wider text-cyan-200 uppercase hover:bg-cyan-400/25 transition flex items-center gap-2 cursor-pointer">
+              <span>Consult Personal</span>
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER, CONTACT BAR & TRUST BADGES (FROM POSTER BOTTOM) ==================== -->
+  <footer id="contact-footer" class="border-t border-cyan-400/25 bg-[#030917] pt-12 pb-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 space-y-10">
+
+      <!-- Contact Strip (Exact Poster Details) -->
+      <div class="hud-card rounded-2xl p-5 sm:p-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 divide-y md:divide-y-0 md:divide-x divide-cyan-400/20">
+          
+          <!-- Phone / WhatsApp -->
+          <div class="flex items-center gap-4 pt-2 md:pt-0">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-cyan-300/40 bg-cyan-400/15 text-cyan-300">
+              <i data-lucide="phone-call" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <div class="text-[11px] font-tech font-bold uppercase tracking-wider text-cyan-300">24/7 Hotline & WhatsApp</div>
+              <a href="tel:+628117003328" class="font-sans text-sm sm:text-base font-semibold text-white hover:text-cyan-200 transition">
+                +62-811-7003-328
+              </a>
+            </div>
+          </div>
+
+          <!-- Website -->
+          <div class="flex items-center gap-4 pt-4 md:pt-0 md:pl-6">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-cyan-300/40 bg-cyan-400/15 text-cyan-300">
+              <i data-lucide="globe" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <div class="text-[11px] font-tech font-bold uppercase tracking-wider text-cyan-300">Official Portal</div>
+              <a href="https://www.veltrix.com" target="_blank" rel="noopener noreferrer" class="font-sans text-sm sm:text-base font-semibold text-white hover:text-cyan-200 transition">
+                www.veltrix.com
+              </a>
+            </div>
+          </div>
+
+          <!-- Location -->
+          <div class="flex items-center gap-4 pt-4 md:pt-0 md:pl-6">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-cyan-300/40 bg-cyan-400/15 text-cyan-300">
+              <i data-lucide="map-pin" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <div class="text-[11px] font-tech font-bold uppercase tracking-wider text-cyan-300">Headquarters</div>
+              <p class="font-sans text-xs sm:text-sm font-medium text-white leading-snug">
+                Jl. Bunga Raya No 12, Baloi Indah, Batam, Indonesia
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Bottom Brand & 3 Trust Pillars from Poster -->
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-8 pt-2">
+        
+        <!-- Exact VELTRIX Logo Lockup from Uploaded File -->
+        <div class="group flex items-center gap-3.5">
+          <img
+            src="Protect Your Data. Secure Your Future..png"
+            alt="VELTRIX Footer Logo"
+            data-veltrix-logo="true"
+            class="veltrix-logo-img h-11 w-auto object-contain select-none"
+          />
+          <div>
+            <span class="font-display text-2xl font-extrabold tracking-[0.16em] text-white">VELTRIX</span>
+            <p class="text-xs text-slate-400">Protect Your Data. Secure Your Future.</p>
+          </div>
+        </div>
+
+        <!-- 3 Trust Pillars (Trusted Security, Professional Support, Latest Technology) -->
+        <div class="grid grid-cols-3 gap-4 sm:gap-8 divide-x divide-cyan-400/20 text-center">
+          <div class="flex flex-col items-center px-2">
+            <i data-lucide="shield-check" class="h-6 w-6 text-cyan-300 mb-1.5"></i>
+            <span class="font-tech text-xs sm:text-sm font-bold text-white leading-tight">Trusted<br>Security</span>
+          </div>
+          <div class="flex flex-col items-center pl-4 sm:pl-8">
+            <i data-lucide="users" class="h-6 w-6 text-cyan-300 mb-1.5"></i>
+            <span class="font-tech text-xs sm:text-sm font-bold text-white leading-tight">Professional<br>Support</span>
+          </div>
+          <div class="flex flex-col items-center pl-4 sm:pl-8">
+            <i data-lucide="award" class="h-6 w-6 text-cyan-300 mb-1.5"></i>
+            <span class="font-tech text-xs sm:text-sm font-bold text-white leading-tight">Latest<br>Technology</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="border-t border-cyan-400/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <span>&copy; 2026 VELTRIX Cyber Security Solutions. All rights reserved.</span>
+        <span class="font-tech uppercase tracking-widest text-cyan-400/80">Build A Safer Digital Tomorrow</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CONSULT NOW MODAL ==================== -->
+  <div id="consultModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#030917]/85 p-4 backdrop-blur-md">
+    <div class="hud-card relative w-full max-w-lg rounded-3xl p-6 sm:p-8 border-cyan-300/50">
+      <button onclick="closeConsultModal()" class="absolute top-5 right-5 rounded-xl border border-cyan-400/25 bg-[#030917] p-2 text-slate-400 hover:text-white cursor-pointer" aria-label="Close Modal">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+
+      <!-- Form State -->
+      <div id="consultFormContainer">
+        <div class="flex items-center gap-2 text-cyan-300 font-tech text-xs font-bold tracking-widest uppercase">
+          <i data-lucide="shield-plus" class="h-4 w-4"></i>
+          <span>VELTRIX SECURITY CONSULTATION</span>
+        </div>
+        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-1">Consult With Our Cyber Experts</h3>
+        <p class="text-xs text-slate-300 mt-1">
+          Solusi keamanan khusus untuk <strong class="text-cyan-200">Business & Individuals</strong>. Tim spesialis kami di Batam siap merespons 24/7.
+        </p>
+
+        <form id="consultForm" onsubmit="submitConsultation(event)" class="mt-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Full Name / Company</label>
+              <input type="text" id="clientName" required placeholder="e.g. Budi Santoso / PT Maju" class="w-full rounded-xl border border-cyan-400/30 bg-[#030917] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-300 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Work Email / WhatsApp</label>
+              <input type="text" id="clientContact" required placeholder="name@company.com / +62..." class="w-full rounded-xl border border-cyan-400/30 bg-[#030917] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-300 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Account Category</label>
+              <select id="clientType" class="w-full rounded-xl border border-cyan-400/30 bg-[#030917] px-3.5 py-2.5 text-sm text-white focus:border-cyan-300 focus:outline-none">
+                <option value="Business / Enterprise">Business / Enterprise</option>
+                <option value="Individual / Personal">Individual / Personal</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Security Solution</label>
+              <select id="clientService" class="w-full rounded-xl border border-cyan-400/30 bg-[#030917] px-3.5 py-2.5 text-sm text-white focus:border-cyan-300 focus:outline-none">
+                <option value="Threat Detection">Threat Detection</option>
+                <option value="Data Protection">Data Protection</option>
+                <option value="Cloud Security">Cloud Security</option>
+                <option value="Network Security">Network Security</option>
+                <option value="Full Cyber Audit">Full Cyber Security Audit</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Security Needs / Message</label>
+            <textarea id="clientMessage" rows="3" required placeholder="Jelaskan kebutuhan perlindungan sistem, server, atau data Anda..." class="w-full rounded-xl border border-cyan-400/30 bg-[#030917] p-3.5 text-sm text-white placeholder-slate-500 focus:border-cyan-300 focus:outline-none"></textarea>
+          </div>
+
+          <button type="submit" class="btn-consult w-full rounded-xl py-3.5 font-display text-xs sm:text-sm font-extrabold tracking-widest text-white uppercase flex items-center justify-center gap-2 cursor-pointer">
+            <span>TRANSMIT CONSULTATION REQUEST</span>
+            <i data-lucide="send" class="h-4 w-4"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- Confirmation State -->
+      <div id="consultSuccessContainer" class="hidden py-6 text-center space-y-4">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-emerald-400/50 bg-emerald-500/20 text-emerald-400">
+          <i data-lucide="check-circle-2" class="h-9 w-9"></i>
+        </div>
+        <h4 class="font-display text-xl font-bold text-white">Encrypted Request Received</h4>
+        <p id="consultConfirmDetail" class="text-sm text-slate-300 max-w-md mx-auto">
+          Terima kasih. Spesialis keamanan VELTRIX akan segera menghubungi Anda dalam waktu kurang dari 15 menit.
+        </p>
+        <div class="rounded-xl border border-cyan-400/25 bg-[#030917] p-3 font-mono text-xs text-cyan-200">
+          TICKET ID: <span id="ticketIdDisplay">VX-9842-BTM</span> • PRIORITY 24/7
+        </div>
+        <button onclick="closeConsultModal()" class="mt-2 rounded-xl border border-cyan-300/40 bg-cyan-400/15 px-6 py-2.5 font-tech text-xs font-bold uppercase tracking-wider text-cyan-200 hover:bg-cyan-400/25 cursor-pointer">
+          Return to Dashboard
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // Automatically strip white background from the uploaded VELTRIX logo so it blends seamlessly on dark blue
+    function processTransparentVeltrixLogos() {
+      const logos = document.querySelectorAll('img[data-veltrix-logo="true"]');
+      logos.forEach((img) => {
+        const applyTransparency = () => {
+          try {
+            if (!img.naturalWidth || !img.naturalHeight) return;
+            const canvas = document.createElement('canvas');
+            canvas.width = img.naturalWidth;
+            canvas.height = img.naturalHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0);
+
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const data = imageData.data;
+
+            for (let i = 0; i < data.length; i += 4) {
+              const r = data[i];
+              const g = data[i + 1];
+              const b = data[i + 2];
+
+              // Calculate brightness & color saturation (the logo is vivid cyan/blue, background is white)
+              const maxChannel = Math.max(r, g, b);
+              const minChannel = Math.min(r, g, b);
+              const saturation = maxChannel - minChannel;
+
+              // Near-white low-saturation pixels become fully transparent
+              if (r > 225 && g > 225 && b > 225 && saturation < 35) {
+                data[i + 3] = 0;
+              } else if (r > 195 && g > 205 && b > 215 && saturation < 55) {
+                // Smooth anti-aliased edge feathering
+                const alphaFactor = Math.max(0, Math.min(1, (250 - minChannel) / 55));
+                data[i + 3] = Math.round(data[i + 3] * alphaFactor);
+              }
+            }
+
+            ctx.putImageData(imageData, 0, 0);
+            img.src = canvas.toDataURL('image/png');
+            img.removeAttribute('data-veltrix-logo');
+          } catch (err) {
+            // Fallback CSS blend if cross-origin prevents canvas pixel read
+            img.style.mixBlendMode = 'screen';
+          }
+        };
+
+        if (img.complete) {
+          applyTransparency();
+        } else {
+          img.addEventListener('load', applyTransparency, { once: true });
+        }
+      });
+    }
+
+    // Initialize Lucide icons & logo transparency on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+      processTransparentVeltrixLogos();
+    });
+
+    // 1. Module Switching Logic
+    const modules = ['threat', 'data', 'cloud', 'network'];
+    function selectModule(selected) {
+      modules.forEach(mod => {
+        const tab = document.getElementById(`tab-${mod}`);
+        const panel = document.getElementById(`panel-${mod}`);
+        if (mod === selected) {
+          tab.classList.add('hud-card-active');
+          panel.classList.remove('hidden');
+        } else {
+          tab.classList.remove('hud-card-active');
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    // 2. Threat Detection Live Scanner Simulation
+    let isScanning = false;
+    let blockedTotal = 1428;
+
+    function runThreatScan() {
+      if (isScanning) return;
+      isScanning = true;
+
+      const btn = document.getElementById('btnRunScan');
+      const btnText = document.getElementById('scanBtnText');
+      const bar = document.getElementById('scanProgressBar');
+      const statusLabel = document.getElementById('scanStatusLabel');
+      const percentLabel = document.getElementById('scanPercentLabel');
+      const consoleEl = document.getElementById('threatLogConsole');
+      const blockedEl = document.getElementById('statBlocked');
+      const heroStatus = document.getElementById('heroShieldStatus');
+
+      btn.classList.add('opacity-75', 'cursor-not-allowed');
+      btnText.textContent = 'Scanning Perimeter...';
+      heroStatus.textContent = 'ACTIVE DEEP SCAN IN PROGRESS...';
+
+      const steps = [
+        { pct: 20, msg: 'Inspecting kernel memory & active system processes...', log: '[SCAN] Heuristic memory sweep completed — 0 rootkits found.' },
+        { pct: 48, msg: 'Analyzing inbound TCP/UDP packets & DNS queries...', log: '[BLOCKED] Anomalous port probe from 45.133.1.92 dropped automatically.' },
+        { pct: 76, msg: 'Auditing cloud IAM tokens & SSL/TLS certificates...', log: '[VERIFIED] Zero-Trust token signatures validated across all nodes.' },
+        { pct: 100, msg: 'Deep Scan Complete — 100% System Integrity Confirmed.', log: '[SECURE] Full system audit finished. All threats neutralized.' }
+      ];
+
+      let stepIdx = 0;
+      const interval = setInterval(() => {
+        const current = steps[stepIdx];
+        bar.style.width = `${current.pct}%`;
+        percentLabel.textContent = `${current.pct}%`;
+        statusLabel.textContent = current.msg;
+
+        const now = new Date();
+        const timeStr = now.toTimeString().split(' ')[0];
+        const entry = document.createElement('div');
+        entry.className = 'flex items-start gap-2';
+        entry.innerHTML = `<span class="text-cyan-400">[${timeStr}]</span><span class="text-cyan-200 font-semibold">${current.log}</span>`;
+        consoleEl.prepend(entry);
+
+        if (current.pct === 48) {
+          blockedTotal += 1;
+          blockedEl.textContent = blockedTotal.toLocaleString();
+        }
+
+        stepIdx++;
+        if (stepIdx >= steps.length) {
+          clearInterval(interval);
+          isScanning = false;
+          btn.classList.remove('opacity-75', 'cursor-not-allowed');
+          btnText.textContent = 'Run Deep System Scan';
+          heroStatus.textContent = 'SHIELD INTEGRITY: 99.9% OPTIMAL';
+        }
+      }, 650);
+    }
+
+    // 3. Data Protection — real browser-side AES-256-GCM demo.
+    // The key exists only in this page session and is not sent to a server.
+    let vaultCryptoKey = null;
+    let vaultIv = null;
+    let lastPlaintext = 'CONFIDENTIAL: VELTRIX Enterprise Financial Record #VX-2026-BTM';
+
+    function bytesToBase64(bytes) {
+      let binary = '';
+      bytes.forEach(byte => binary += String.fromCharCode(byte));
+      return btoa(binary);
+    }
+
+    function base64ToBytes(value) {
+      return Uint8Array.from(atob(value), char => char.charCodeAt(0));
+    }
+
+    async function encryptVaultData() {
+      const inputEl = document.getElementById('vaultInput');
+      const outputEl = document.getElementById('vaultOutput');
+      const raw = inputEl.value;
+      if (!raw.trim()) {
+        outputEl.textContent = 'Masukkan data terlebih dahulu.';
+        return;
+      }
+      if (!window.crypto || !window.crypto.subtle) {
+        outputEl.textContent = 'Web Crypto tidak tersedia. Jalankan melalui HTTPS atau localhost (Live Server).';
+        return;
+      }
+
+      try {
+        lastPlaintext = raw;
+        vaultCryptoKey = await crypto.subtle.generateKey(
+          { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']
+        );
+        vaultIv = crypto.getRandomValues(new Uint8Array(12));
+        const encoded = new TextEncoder().encode(raw);
+        const cipherBuffer = await crypto.subtle.encrypt(
+          { name: 'AES-GCM', iv: vaultIv }, vaultCryptoKey, encoded
+        );
+        const cipherBytes = new Uint8Array(cipherBuffer);
+        const keyBytes = new Uint8Array(await crypto.subtle.exportKey('raw', vaultCryptoKey));
+        outputEl.textContent =
+          `VX-AES256-GCM\nIV:${bytesToBase64(vaultIv)}\nKEY (SESSION ONLY):${bytesToBase64(keyBytes)}\nDATA:${bytesToBase64(cipherBytes)}`;
+        outputEl.classList.remove('text-emerald-300');
+        outputEl.classList.add('text-cyan-200');
+      } catch (error) {
+        outputEl.textContent = `Enkripsi gagal: ${error.message}`;
+      }
+    }
+
+    async function decryptVaultData() {
+      const outputEl = document.getElementById('vaultOutput');
+      if (!vaultCryptoKey || !vaultIv) {
+        outputEl.textContent = 'Belum ada payload yang dienkripsi pada sesi ini.';
+        return;
+      }
+      try {
+        const encodedOutput = outputEl.textContent;
+        const dataLine = encodedOutput.split('\n').find(line => line.startsWith('DATA:'));
+        if (!dataLine) throw new Error('Ciphertext tidak ditemukan.');
+        const cipherBytes = base64ToBytes(dataLine.slice(5));
+        const plainBuffer = await crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: vaultIv }, vaultCryptoKey, cipherBytes
+        );
+        outputEl.textContent = `[DECRYPTED & VERIFIED]\n${new TextDecoder().decode(plainBuffer)}`;
+        outputEl.classList.remove('text-cyan-200');
+        outputEl.classList.add('text-emerald-300');
+      } catch (error) {
+        outputEl.textContent = `Dekripsi gagal: ${error.message}`;
+      }
+    }
+
+    async function copyCiphertext() {
+      const outputText = document.getElementById('vaultOutput').textContent.trim();
+      const statusSpan = document.getElementById('copyStatusText');
+      try {
+        await navigator.clipboard.writeText(outputText);
+        statusSpan.textContent = 'Copied!';
+      } catch (error) {
+        statusSpan.textContent = 'Clipboard unavailable';
+      }
+      setTimeout(() => { statusSpan.textContent = 'Copy Cipher'; }, 2000);
+    }
+
+    // 4. Cloud Security Policy Toggle
+    function toggleCloudPolicy(btn) {
+    const isPressed = btn.getAttribute('aria-pressed') === 'true';
+    const knob = btn.firstElementChild;
+    if (isPressed) {
+        btn.setAttribute('aria-pressed', 'false');
+        btn.classList.remove('bg-cyan-400');
+        btn.classList.add('bg-slate-700');
+        knob.classList.remove('translate-x-5');
+        knob.classList.add('translate-x-0');
+    } else {
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.remove('bg-slate-700');
+        btn.classList.add('bg-cyan-400');
+        knob.classList.remove('translate-x-0');
+        knob.classList.add('translate-x-5');
+    }
+    }
+
+    // 5. Network Security DDoS Shield Toggle
+    let ddosMax = true;
+    function toggleDdosShield() {
+    ddosMax = !ddosMax;
+    const label = document.getElementById('ddosBtnLabel');
+    label.textContent = ddosMax ? 'DDoS Shield: MAX DEFENSE' : 'DDoS Shield: STANDARD FILTER';
+    }
+
+    // 6. Consult Now Modal Controls
+    function openConsultModal(preselectedService) {
+    const modal = document.getElementById('consultModal');
+    const formBox = document.getElementById('consultFormContainer');
+    const successBox = document.getElementById('consultSuccessContainer');
+    const serviceSelect = document.getElementById('clientService');
+
+    formBox.classList.remove('hidden');
+    successBox.classList.add('hidden');
+
+    if (preselectedService) {
+        for (let i = 0; i < serviceSelect.options.length; i++) {
+        if (preselectedService.toLowerCase().includes(serviceSelect.options[i].value.toLowerCase())) {
+            serviceSelect.selectedIndex = i;
+            break;
+        }
+        }
+    }
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    }
+
+    function closeConsultModal() {
+    const modal = document.getElementById('consultModal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    }
+
+    function submitConsultation(e) {
+    e.preventDefault();
+    const name = document.getElementById('clientName').value.trim();
+    const type = document.getElementById('clientType').value;
+    const service = document.getElementById('clientService').value;
+
+      const randomCode = Math.floor(1000 + Math.random() * 9000);
+    document.getElementById('ticketIdDisplay').textContent = `VX-${randomCode}-BTM`;
+    document.getElementById('consultConfirmDetail').textContent =
+        `Terima kasih, ${name}. Permintaan konsultasi ${service} (${type}) telah terenkripsi dan diteruskan ke tim SOC VELTRIX Batam.`;
+
+    document.getElementById('consultFormContainer').classList.add('hidden');
+    document.getElementById('consultSuccessContainer').classList.remove('hidden');
+    document.getElementById('consultForm').reset();
+    }
+</script>
+
+  <script>
+    // Motion system: Lenis smooth scroll + GSAP/ScrollTrigger + anime.js accents.
+    document.addEventListener('DOMContentLoaded', () => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!reduceMotion && window.Lenis) {
+        const lenis = new Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: 0.9 });
+        window.__veltrixLenis = lenis;
+        if (window.gsap && window.ScrollTrigger) {
+          gsap.registerPlugin(ScrollTrigger);
+          lenis.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add((time) => lenis.raf(time * 1000));
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
+          requestAnimationFrame(raf);
+        }
+      }
+
+      if (!reduceMotion && window.gsap) {
+        const plugins = [window.ScrollTrigger, window.SplitText, window.ScrambleTextPlugin].filter(Boolean);
+        if (plugins.length) gsap.registerPlugin(...plugins);
+
+        // Hero: reveal every character upward once when the page first opens.
+        const heroTitle = document.getElementById('heroTitle');
+        if (heroTitle && window.SplitText) {
+          const heroSplit = new SplitText(heroTitle, {
+            type: 'chars',
+            charsClass: 'hero-char',
+            mask: 'chars',
+            aria: 'auto'
+          });
+          gsap.from(heroSplit.chars, {
+            yPercent: 115,
+            opacity: 0,
+            duration: 0.78,
+            stagger: 0.035,
+            ease: 'power3.out',
+            delay: 0.12,
+            onComplete: () => heroSplit.revert()
+          });
+        }
+
+        // Slow continuous horizontal marquee; the duplicated line makes the loop seamless.
+        const marqueeTrack = document.querySelector('.veltrix-marquee-track');
+        if (marqueeTrack) {
+          gsap.to(marqueeTrack, {
+            xPercent: -50,
+            duration: 42,
+            ease: 'none',
+            repeat: -1
+          });
+        }
+
+        // Scramble selected section headings once when they enter the viewport.
+        if (window.ScrambleTextPlugin && window.ScrollTrigger) {
+          gsap.utils.toArray('.scramble-reveal').forEach((element) => {
+            const originalText = element.textContent.trim();
+            gsap.to(element, {
+              duration: 1.15,
+              ease: 'none',
+              scrambleText: {
+                text: originalText,
+                chars: 'upperCase',
+                speed: 0.32
+              },
+              scrollTrigger: {
+                trigger: element,
+                start: 'top 86%',
+                once: true
+              }
+            });
+          });
+        }
+
+        gsap.from('#overview .lg\\:col-span-7 > *', {
+          opacity: 0, y: 22, duration: 0.75, stagger: 0.12, ease: 'power3.out',
+          clearProps: 'all', delay: 0.2
+        });
+        // Keep security modules visible by default. Do not apply a hidden-from state
+        // to functional cards; a blocked/missed animation must never hide page content.
+      }
+
+      if (!reduceMotion && window.anime) {
+        anime({
+          targets: '#heroShieldStatus',
+          boxShadow: [
+            '0 0 8px rgba(169,217,242,.12)',
+            '0 0 22px rgba(169,217,242,.32)'
+          ],
+          duration: 1800, direction: 'alternate', loop: true, easing: 'easeInOutSine'
+        });
+      }
+
+      const chartCanvas = document.getElementById('threatActivityChart');
+      if (chartCanvas && window.Chart) {
+        new Chart(chartCanvas, {
+          type: 'line',
+          data: {
+            labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', 'Now'],
+            datasets: [
+              {
+                label: 'Detected',
+                data: [12, 18, 14, 26, 21, 34, 28],
+                borderColor: '#00E5FF',
+                backgroundColor: 'rgba(169,217,242,.10)',
+                fill: true, tension: .38, borderWidth: 2, pointRadius: 2
+              },
+              {
+                label: 'Mitigated',
+                data: [10, 17, 13, 24, 20, 32, 27],
+                borderColor: '#0088FF',
+                backgroundColor: 'rgba(255,209,102,.06)',
+                fill: false, tension: .38, borderWidth: 2, pointRadius: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { intersect: false, mode: 'index' },
+            plugins: {
+              legend: { labels: { color: '#C7D4E2', usePointStyle: true, boxWidth: 7, font: { size: 10 } } },
+              tooltip: { backgroundColor: '#030917', borderColor: 'rgba(169,217,242,.25)', borderWidth: 1 }
+            },
+            scales: {
+              x: { grid: { color: 'rgba(169,217,242,.07)' }, ticks: { color: '#8FA5BA', font: { size: 10 } } },
+              y: { beginAtZero: true, grid: { color: 'rgba(169,217,242,.07)' }, ticks: { color: '#8FA5BA', font: { size: 10 } } }
+            }
+          }
+        });
+      }
+    });
+  </script>
+
+
+  <script type="module">
+    import { animate, inView } from "https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm";
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const motionTargets = document.querySelectorAll('#overview h1, #solutions-tier h2');
+    // Motion is decorative only: never pre-hide functional content.
+    // If the module import or observer fails, headings and cards remain readable.
+    inView(motionTargets, (element) => {
+      animate(element,
+        { opacity: [0.72, 1], transform: ['translateY(8px)', 'translateY(0px)'] },
+        { duration: 0.55, easing: [0.22, 1, 0.36, 1] }
+      );
+    }, { margin: '0px 0px -8% 0px' });
+    }
+  </script>
+
+</body>
+</html>
